@@ -64,12 +64,12 @@ a{color:inherit}.page{width:min(1140px,calc(100% - 24px));margin:0 auto;padding:
 const CONFIG = {
   "systemName": "DPRO 学習塾・習い事 LINE",
   "pageTitle": "DPRO 学習塾・習い事 LINE｜公開操作デモ・画面一覧",
-  "heroCopy": "保護者の欠席・振替連絡を、当日の授業・進捗・保護者対応まで一つにつなぐ流れを、実在する4画面で確認できます。",
+  "heroCopy": "体験・欠席・振替から授業進捗、保護者対応、生徒証まで架空データで体験できます。",
   "officialUrl": "https://dpromstk2000-lab.github.io/dpro-line-systems-site/lp-school.html",
-  "primaryDemoUrl": "index.html",
-  "notice": "公開デモでは実在する生徒名、保護者名、電話番号、学校名、学習相談内容などを入力せず、必ず架空の情報を使用してください。",
-  "screenIntro": "最初に01の保護者向け欠席・振替受付を確認し、その後02→03→04→05の順に進むと、教室への伝達から授業・保護者対応までを短時間で確認できます。",
-  "journeyIntro": "「保護者からの連絡が現場へ伝わり、授業進捗と保護者対応までつながる」ことを、この順番で確認します。",
+  "primaryDemoUrl": "owner-demo.html?view=dashboard",
+  "notice": "公開DEMOは本番API・DB・LINEと分離した模擬操作です。実在する生徒・保護者の情報は入力しないでください。管理コード1234。再読み込みで初期化。",
+  "screenIntro": "同じタブ内の画面切替で受付から教室確認まで反映します。",
+  "journeyIntro": "受付→確認→授業進捗→次回フォローを体験できます。",
   "adminCode": "1234",
   "quickInfo": [
     {
@@ -78,27 +78,27 @@ const CONFIG = {
     },
     {
       "label": "DEMO INFO",
-      "text": "生徒 090-9999-0000 / SCHOOL-DEMO-999｜管理コード 1234"
+      "text": "管理コード1234／メール登録不要"
     },
     {
       "label": "SCREEN STRUCTURE",
-      "text": "4実画面で5ステップ（04–05は同じOwner PC）"
+      "text": "14業務画面・5つの入口（模擬）"
     }
   ],
   "screens": [
     {
       "step": "01 / PRIMARY EXPERIENCE",
       "title": "保護者｜欠席・振替受付",
-      "description": "保護者がLINE想定の画面から、欠席連絡または振替希望を教室へ送る入口です。",
+      "description": "保護者がLINE想定の画面から、欠席連絡または振替希望を模擬受付する入口です。",
       "tags": [
         "欠席連絡",
         "振替希望",
         "30分単位"
       ],
-      "note": "<b>最初に確認：<\/b>画面を開いたら「欠席連絡」または「振替希望」を選択。デモ生徒は 090-9999-0000 / SCHOOL-DEMO-999。",
-      "url": "index.html",
+      "note": "架空データ専用・管理コード1234。実認証・LINE送信なし。",
+      "url": "owner-demo.html?view=parent",
       "cta": "欠席・振替受付を開く",
-      "officialUrl": "https://dpromstk2000-lab.github.io/dpro-line-systems-site/lp-school.html#features"
+      "officialUrl": "https://dpromstk2000-lab.github.io/dpro-line-systems-site/lp-school.html"
     },
     {
       "step": "02 / PARENT CONFIRMATION",
@@ -109,24 +109,24 @@ const CONFIG = {
         "教室確認状況",
         "次回授業"
       ],
-      "note": "<b>デモ情報：<\/b>電話番号と生徒番号は画面に初期入力済み。表示ボタンで確認できます。",
-      "url": "member.html",
+      "note": "架空データ専用・管理コード1234。実認証・LINE送信なし。",
+      "url": "owner-demo.html?view=member",
       "cta": "生徒証・予定を開く",
-      "officialUrl": "https://dpromstk2000-lab.github.io/dpro-line-systems-site/lp-school.html#experience"
+      "officialUrl": "https://dpromstk2000-lab.github.io/dpro-line-systems-site/lp-school.html"
     },
     {
       "step": "03 / TEACHER IPAD",
       "title": "講師iPad｜今日の受付・授業進捗",
-      "description": "今日の授業予定と未対応の欠席・振替を読み込み、出席→授業中→完了まで現場で更新します。",
+      "description": "今日の授業予定と未対応の欠席・振替を読み込み、出席→授業中→完了まで模擬更新します。",
       "tags": [
         "今日の授業",
         "出席・授業中・完了",
         "欠席・振替返信"
       ],
-      "note": "<b>デモ管理コード：<\/b>1234。通常は「現場モード」で今日の授業と要返信を確認します。",
-      "url": "owner-ipad.html",
+      "note": "架空データ専用・管理コード1234。実認証・LINE送信なし。",
+      "url": "owner-demo.html?view=staff",
       "cta": "講師iPadを開く",
-      "officialUrl": "https://dpromstk2000-lab.github.io/dpro-line-systems-site/lp-school.html#features"
+      "officialUrl": "https://dpromstk2000-lab.github.io/dpro-line-systems-site/lp-school.html"
     },
     {
       "step": "04 / OWNER DAILY",
@@ -137,24 +137,24 @@ const CONFIG = {
         "授業管理",
         "受付統合"
       ],
-      "note": "<b>同じ流れの管理側：<\/b>保護者連絡と授業進捗が管理PCへ集約される状態を確認します。",
-      "url": "owner.html",
+      "note": "架空データ専用・管理コード1234。実認証・LINE送信なし。",
+      "url": "owner-demo.html?view=dashboard",
       "cta": "オーナーPCを開く",
-      "officialUrl": "https://dpromstk2000-lab.github.io/dpro-line-systems-site/lp-school.html#features"
+      "officialUrl": "https://dpromstk2000-lab.github.io/dpro-line-systems-site/lp-school.html"
     },
     {
       "step": "05 / SAME OWNER PC",
-      "title": "同じOwner PC｜保護者対応・次回フォロー",
+      "title": "保護者対応・次回フォロー（同一DEMO）",
       "description": "同じ管理画面で、保護者確認・連絡ボードと次回案内・再来校フォローまで確認します。",
       "tags": [
         "保護者対応",
         "確認文面",
         "次回フォロー"
       ],
-      "note": "<b>SAME SCREEN：<\/b>04と同じ owner.html です。実在しない別画面は作らず、同一画面内の別業務を確認します。",
-      "url": "owner.html",
+      "note": "架空データ専用・管理コード1234。実認証・LINE送信なし。",
+      "url": "owner-demo.html?view=follow",
       "cta": "保護者対応を見る",
-      "officialUrl": "https://dpromstk2000-lab.github.io/dpro-line-systems-site/lp-school.html#features"
+      "officialUrl": "https://dpromstk2000-lab.github.io/dpro-line-systems-site/lp-school.html"
     }
   ],
   "journey": [

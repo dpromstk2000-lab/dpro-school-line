@@ -278,7 +278,7 @@
 .dpro-chat-b-guide-link:focus-visible{outline:3px solid #f59e0b;outline-offset:3px}
 @media(max-width:700px){.dpro-chat-b-guide-link{bottom:72px;right:10px;min-height:40px;padding:7px 11px;font-size:12px}}
 </style>
-</head>
+<style id="school-owner-r1-css">.school-shell{display:grid;grid-template-columns:205px minmax(0,1fr);gap:16px;align-items:stretch}.school-shell>.grid{min-width:0;grid-template-columns:minmax(0,1fr)}.school-index{background:#193b60;border-radius:14px;color:white;padding:12px;display:flex;flex-direction:column;gap:6px;min-width:0}.school-index a,.school-index button{display:block;text-align:left;color:white;background:transparent;border:1px solid #ffffff30;border-radius:8px;padding:10px;text-decoration:none;font:inherit;cursor:pointer}.school-index .school-guide{margin-top:auto}.school-back{margin:4px 0 12px}.school-calendar{margin:12px 0;min-width:0}.school-calbar{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.school-calgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.school-calgrid button{min-height:58px;padding:4px;border:1px solid #d1dce8;border-radius:8px;background:white;color:#193b60;overflow-wrap:anywhere}.school-calgrid button[aria-current=true],.school-calbar button[aria-pressed=true]{background:#dcecff;border-color:#245887}.school-calgrid button small{display:block}.school-calgrid button:disabled{opacity:.5}.school-calgrid span{text-align:center}.school-calnote{font-size:13px;color:#53677b}.stat[role=button]{cursor:pointer;min-width:0}.stat[role=button]:focus-visible{outline:2px solid #245887}.school-shell .stats{grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr))}.school-shell .next-priority-card strong{position:static;display:block;line-height:1.2}.school-shell .next-priority-card .next-order{position:static}.school-shell .next-priority-card{overflow-wrap:anywhere}@media(max-width:900px){.school-shell{grid-template-columns:1fr}.school-index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.school-index b{grid-column:1/-1}.school-index .school-guide{margin-top:0}}@media(max-width:420px){.school-calgrid button{font-size:12px;min-height:48px}.school-calgrid button small{font-size:10px}}@media print{.school-index,.school-back,.school-calbar{display:none!important}.school-shell{display:block}}</style></head>
 <body>
   <div class="wrap">
     <header class="hero">
@@ -308,7 +308,7 @@
       </div>
     </header>
 
-    <main class="grid">
+    <div class="school-shell"><nav class="school-index" aria-label="業務メニュー"><b>DPRO SCHOOL</b><button type="button" data-next-scroll="todayOverviewCard">ダッシュボード</button><button type="button" data-next-scroll="todayLessonsCard">授業カレンダー</button><button type="button" data-next-scroll="tasksCard">今日やること</button><button type="button" data-next-scroll="requestsCard">受付・予約一覧</button><button type="button" id="schoolAddNav">予約・授業追加</button><button type="button" data-next-scroll="schoolSearchCard">生徒・保護者検索</button><button type="button" data-next-scroll="followupCard">次回フォロー</button><button type="button" data-next-scroll="schoolMessageCard">保護者向け文面</button><button type="button" data-next-scroll="schoolAdminCard">管理コード</button><a href="./system-check.html">SYSTEM CHECK</a><a class="school-guide" href="guide-center.html?from=owner">操作ガイド</a></nav><main class="grid">
       <section class="stack">
         <div class="card" id="todayOverviewCard">
           <div class="section-title"><span class="num">1</span><h2>今日の優先確認</h2><span class="next-secondary-title" id="todayDateLabel">本日</span></div>
@@ -386,7 +386,7 @@
             <button class="btn secondary" type="button" id="todayBtn">今日</button>
             <button class="btn secondary" type="button" id="tomorrowBtn">明日</button>
           </div>
-          <div class="list" id="lessonList"></div>
+          <div id="schoolCalendar" class="school-calendar"></div><div class="list" id="lessonList"></div>
         </div>
         <div class="card" id="requestsCard">
 <div class="section-title"><span class="num">4</span><h2>受付・予約統合一覧</h2></div>
@@ -584,7 +584,7 @@
       </section>
 
       <aside class="stack">
-        <div class="card">
+        <div class="card" id="schoolAdminCard">
           <h2 style="margin-bottom:14px;">管理コード</h2>
           <p class="hint">営業デモでは管理コード「1234」を使います。保存しておくと次回から自動入力されます。</p>
           <label for="adminCodeInput">管理コード</label>
@@ -597,7 +597,7 @@
           <div class="status" id="adminStatus"></div>
         </div>
 
-        <div class="card">
+        <div class="card" id="schoolSearchCard">
           <h2 style="margin-bottom:14px;">生徒・保護者検索</h2>
           <p class="hint">生徒名、保護者名、電話番号、生徒番号で検索できます。電話番号はハイフンあり/なし両方に対応します。</p>
           <label for="searchInput">検索キーワード</label>
@@ -617,7 +617,7 @@
           </div>
         </div>
 
-        <div class="card">
+        <div class="card" id="schoolMessageCard">
           <h2 style="margin-bottom:14px;">保護者向け返信文面</h2>
           <p class="hint">受付一覧や今日やることから選んだ内容の文面がここに出ます。必要に応じてコピーしてLINEで送ります。</p>
           <div class="dark-preview" id="messagePreview">受付一覧の「文面を見る」を押すと、ここに確認文面が表示されます。</div>
@@ -642,7 +642,7 @@
           </ol>
         </div>
       </aside>
-    </main>
+    </main></div>
 
     <p class="footer-note">DPRO 学習塾・習い事 LINE / STEP SCHOOL-NEXT-8 / owner.html</p>
   </div>
@@ -1234,6 +1234,7 @@ $('followupSummary').textContent = `候補 ${all.length}件 / 表示 ${visible.l
         renderUnifiedReception();
         renderRequests();
         renderLessons();
+        if(document.getElementById("schoolCalendar")) schoolRender();
       }
 
       function renderStats(){
@@ -1246,7 +1247,7 @@ $('followupSummary').textContent = `候補 ${all.length}件 / 表示 ${visible.l
           { cls:'red', label:'本日の授業', value:s.lessons || 0, sub:'出席管理' }
         ];
         $('statsGrid').innerHTML = cards.map((c) => `
-          <div class="stat ${c.cls}">
+          <div class="stat ${c.cls}" role="button" tabindex="0" data-school-stat="${escapeHtml(c.label)}">
             <div class="label">${escapeHtml(c.label)}</div>
             <div class="value">${escapeHtml(c.value)}</div>
             <div class="sub">${escapeHtml(c.sub)}</div>
@@ -2036,6 +2037,7 @@ return `
           const ok = results.filter((r) => r.status === 'fulfilled').map((r) => r.value);
           if(!ok.length){ throw new Error(results.map((r) => r.reason && r.reason.message).filter(Boolean).join(' / ') || 'APIから取得できませんでした。'); }
           state.dashboard = normalizeDashboard(ok[0], ok[1]);
+          if(results[1].status === 'fulfilled') schoolCache.set(date,normalizeDashboard(null,results[1].value).lessons.filter(x=>String(x.date).slice(0,10)===date)); else schoolCache.delete(date);
           state.usedFallback = false;
           renderAll();
           setStatus('mainStatus', `更新しました。${new Date().toLocaleTimeString('ja-JP', { hour:'2-digit', minute:'2-digit' })}`, 'ok');
@@ -2329,10 +2331,18 @@ $('unifiedSearchInput').focus();
         if(savedCode) loadDashboard();
       }
 
+      // SCHOOL R1: read-only calendar UI; existing authenticated daily read API only.
+      let schoolMode='month',schoolAnchor='',schoolCache=new Map(),schoolBusy=false;
+      function schoolDays(){let d=schoolAnchor||todayYmd();let first=d.slice(0,7)+'-01';if(schoolMode==='day')return[d];if(schoolMode==='week'){let start=addDays(d,-new Date(d+'T00:00:00').getDay());return Array.from({length:7},(_,i)=>addDays(start,i))}let n=new Date(Number(d.slice(0,4)),Number(d.slice(5,7)),0).getDate();return Array.from({length:n},(_,i)=>addDays(first,i))}
+      function schoolRender(){let el=$('schoolCalendar');if(!el)return;let selected=normalizeDateValue($('dayInput').value)||todayYmd();if(!schoolAnchor)schoolAnchor=selected;let ds=schoolDays(),days=schoolMode==='month'?'<span>日</span><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span>土</span>'+'<span></span>'.repeat(new Date(ds[0]+'T00:00:00').getDay()):'';let buttons=ds.map(d=>{let rows=schoolCache.get(d);return `<button type="button" data-school-date="${d}" aria-current="${d===selected}" ${d<todayYmd()?'disabled':''}>${escapeHtml(d.slice(5))}<small>${rows?rows.length+'件':'未取得'}</small>${schoolMode==='week'&&rows?rows.map(x=>`<small>${escapeHtml(formatTime(x.time))} ${escapeHtml(x.course)}</small>`).join(''):''}</button>`}).join('');el.innerHTML=`<div class="school-calbar">${[['month','月表示'],['week','週表示'],['day','日表示']].map(([m,t])=>`<button type="button" class="btn secondary small" data-school-mode="${m}" aria-pressed="${schoolMode===m}">${t}</button>`).join('')}<button type="button" class="btn secondary small" data-school-move="-1">前へ</button><button type="button" class="btn secondary small" data-school-move="0">今日</button><button type="button" class="btn secondary small" data-school-move="1">次へ</button><button type="button" class="btn secondary small" id="schoolLoadCounts" ${schoolBusy?'disabled':''}>${schoolBusy?'件数取得中':'表示期間の件数を取得'}</button></div><p class="school-calnote">${escapeHtml(ds[0])} ～ ${escapeHtml(ds.at(-1))} ／ 未取得は未確認です。日付を選ぶと既存の授業一覧を更新します。</p><div class="school-calgrid" style="${schoolMode==='day'?'grid-template-columns:1fr':''}">${days+buttons}</div>`}
+      async function schoolLoad(){if(schoolBusy||!requireAdminCode())return;schoolBusy=true;let ds=schoolDays().filter(d=>d>=todayYmd());schoolRender();let failures=0;try{for(let i=0;i<ds.length;i+=3){await Promise.all(ds.slice(i,i+3).map(async d=>{try{let p=await adminGet('/api/admin/day',{date:d});let rows=normalizeDashboard(null,p).lessons.filter(x=>String(x.date).slice(0,10)===d);schoolCache.set(d,rows)}catch(e){schoolCache.delete(d);failures++}}))}}finally{schoolBusy=false;schoolRender();setStatus('mainStatus',failures?`件数取得：${failures}日未確認`:'表示期間の件数を取得しました。',failures?'warn':'ok')}}
+      function schoolInit(){let ids=['tasksCard','todayLessonsCard','requestsCard','createLessonCard','followupCard','schoolSearchCard','schoolMessageCard','schoolAdminCard'];for(let id of ids){let el=$(id);if(el){let b=document.createElement('button');b.type='button';b.className='btn secondary small school-back';b.dataset.nextScroll='todayOverviewCard';b.textContent='ダッシュボードに戻る';el.prepend(b)}}$('schoolAddNav').addEventListener('click',()=>setCreateCardOpen(true));function stat(el){let t=el.dataset.schoolStat;if(t==='今日やること')scrollToNextTarget('tasksCard');else if(t==='本日の授業')scrollToNextTarget('todayLessonsCard');else{let map={'体験予約':'trial','欠席連絡':'absence','振替希望':'makeup'};let tab=document.querySelector('[data-tab="'+map[t]+'"]');if(tab)tab.click();scrollToNextTarget('requestsCard')}}document.addEventListener('keydown',e=>{let el=e.target.closest('[data-school-stat]');if(el&&['Enter',' '].includes(e.key)){e.preventDefault();stat(el)}});document.addEventListener('click',e=>{let el=e.target.closest('[data-school-stat],[data-school-mode],[data-school-move],[data-school-date],#schoolLoadCounts');if(!el)return;if(el.dataset.schoolStat){stat(el);return}if(el.dataset.schoolMode){schoolMode=el.dataset.schoolMode;schoolRender();return}if(el.dataset.schoolMove!==undefined){let n=Number(el.dataset.schoolMove);if(!n)schoolAnchor=todayYmd();else if(schoolMode==='month'){let d=new Date(schoolAnchor.slice(0,7)+'-01T00:00:00');d.setMonth(d.getMonth()+n);schoolAnchor=toYmd(d)}else schoolAnchor=addDays(schoolAnchor,n*(schoolMode==='week'?7:1));schoolRender();return}if(el.dataset.schoolDate){if(state.loading||schoolBusy)return;schoolAnchor=el.dataset.schoolDate;$('dayInput').value=schoolAnchor;loadDashboard();schoolRender();return}if(el.id==='schoolLoadCounts')schoolLoad()});$('loadDayBtn').addEventListener('click',()=>{schoolAnchor=normalizeDateValue($('dayInput').value)||todayYmd();schoolRender()});$('todayBtn').addEventListener('click',()=>{schoolAnchor=todayYmd();schoolRender()});$('tomorrowBtn').addEventListener('click',()=>{schoolAnchor=addDays(todayYmd(),1);schoolRender()});schoolRender()}
+
       boot();
+      schoolInit();
     })();
   </script>
 
-<a class="dpro-chat-b-guide-link" data-dpro-chat-b-guide href="guide-center.html?from=owner" aria-label="操作ガイドを開く">操作ガイド</a>
+
 </body>
 </html>
